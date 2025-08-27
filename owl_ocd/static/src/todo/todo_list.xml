@@ -1,0 +1,66 @@
+<templates xml:space="preserve">
+    <t t-name="owl_ocd.TodoList">
+        <div class="d-flex align-items-center justify-content-center mt-5">
+            <div class="w-50">
+
+                <!-- MAIN TODO LIST -->
+                <CardWrapper>
+                    <!-- Header Slot -->
+                    <t t-set-slot="header">
+                        <h3 class="fw-bold mb-0">My Todo List 📝</h3>
+                    </t>
+
+                    <!-- Body Slot -->
+                    <t t-set-slot="default">
+                        <div class="d-flex align-items-center mb-3">
+                            <input type="text" class="form-control me-2"
+                                   placeholder="Add new todo"
+                                   id="mytodo"
+                                   t-att-value="newTodo"
+                                   t-on-keyup="addTodo"
+                                   t-ref="input"/>
+                            <button class="btn bg-dark text-light" t-on-click="addTodo">Add</button>
+                        </div>
+                        <t t-foreach="Todos" t-as="todo" t-key="todo.id">
+                            <TodoItem Todos="todo"
+                                      ToggleStatus.bind="ToggleStatus"
+                                      RemoveTodo.bind="RemoveTodo"/>
+                        </t>
+                    </t>
+                </CardWrapper>
+
+                <CardWrapper>
+                    <t t-set-slot="header">
+                        <h5 class="mb-0 text-success">✅ Completed Todos</h5>
+                    </t>
+                    <t t-set-slot="default">
+                        <t t-if="Todos.filter(t => t.isCompleted).length">
+                            <ul class="list-group">
+                                <t t-foreach="Todos.filter(t => t.isCompleted)" t-as="todo" t-key="todo.id">
+                                    <li class="list-group-item text-muted">
+                                        <t t-esc="todo.description"/>
+                                    </li>
+                                </t>
+                            </ul>
+                        </t>
+                        <t t-else="">
+                            <p class="text-muted">No completed todos yet!</p>
+                        </t>
+                    </t>
+                </CardWrapper>
+
+                <CardWrapper>
+                    <t t-set-slot="header">
+                        <h5 class="mb-0">📊 Statistics</h5>
+                    </t>
+                    <t t-set-slot="default">
+                        <p><strong>Pending:</strong> <t t-esc="Todos.filter(t => !t.isCompleted).length"/></p>
+                        <p><strong>Completed:</strong> <t t-esc="Todos.filter(t => t.isCompleted).length"/></p>
+                        <p><strong>Total:</strong> <t t-esc="Todos.length"/></p>
+                    </t>
+                </CardWrapper>
+
+            </div>
+        </div>
+    </t>
+</templates>

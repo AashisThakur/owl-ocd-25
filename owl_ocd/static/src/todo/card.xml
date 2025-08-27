@@ -1,0 +1,14 @@
+<templates xml:space="preserve">
+    <t t-name="owl_ocd.CardWrapper">
+        <div class="card p-4 shadow bg-light rounded">
+            <div class="card-header">
+                <t t-slot="header"/>
+            </div>
+            <div class="card-body">
+                <t t-slot="default"/>
+            </div>
+        </div>
+    </t>
+</templates>
+
+
